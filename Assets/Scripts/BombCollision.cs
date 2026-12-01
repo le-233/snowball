@@ -4,12 +4,12 @@ public class BombCollision : MonoBehaviour
 {
     public ParticleSystem explosionParticle;
     public float moveSpeed = 2f;
-
-public float leftBoundary = -5f;
-public float rightBoundary = 5f;
-
-private int moveDirection;
-private bool exploded = false;
+    public GameManager gameManager;
+    
+    public float leftBoundary = -5f;
+    public float rightBoundary = 5f;
+    private int moveDirection;
+    private bool exploded = false;
     void Start()
     {
         moveDirection = Random.value < 0.5f ? -1 : 1;
@@ -38,10 +38,12 @@ private bool exploded = false;
     {
         if (other.CompareTag("Player"))
         {
+            exploded = true;
             Debug.Log("Bomb Hit!");
             explosionParticle.Play();
             GetComponent<Collider>().enabled = false;
             GetComponent<Renderer>().enabled = false;
+            gameManager.GameOver();
         }
     }
 }
