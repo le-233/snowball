@@ -1,28 +1,51 @@
 using UnityEngine;
-
+using TMPro;
+using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public bool isGameOver = false;
     public SnowballController snowballController;
+    public GameObject gameOverPanel;
+    public TMP_Text finalScoreText;
+    public bool isGameWin = false;
+
     public void GameOver()
     {
-        if (isGameOver)
+        if (isGameOver || isGameWin)
         {
             return;
         }
         isGameOver = true;
         snowballController.enabled = false;
+        finalScoreText.text = ScoreManager.Instance.GetScore().ToString();
+        Invoke(nameof(ShowGameOverPanel), 1f);
         Debug.Log("Game Over!");
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void ShowGameOverPanel()
     {
-        
+        gameOverPanel.SetActive(true);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void RestartGame()
     {
-        
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+    void Start()
+    {
+        gameOverPanel.SetActive(false);
+    }
+    public void GameWin()
+    {
+        if (isGameOver || isGameWin)
+        {
+            return;
+        }
+
+    isGameWin = true;
+    snowballController.enabled = false;
+    finalScoreText.text = ScoreManager.Instance.GetScore().ToString();
+    Invoke(nameof(ShowGameOverPanel), 1f);
+    Debug.Log("You Win!");
     }
 }
