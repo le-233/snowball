@@ -16,7 +16,8 @@ public class DetectCollisions : MonoBehaviour
             collected = true;
             snowball = other.transform;
             Debug.Log("Snowflake Collected!");
-            other.transform.localScale *= 1.4f;
+            ScoreManager.Instance.AddScore(30);
+            other.transform.localScale *= 1.2f;
             GetComponent<Collider>().enabled = false;
 
             Animator animator = GetComponent<Animator>();

@@ -18,7 +18,11 @@ public class ScoreManager : MonoBehaviour
         totalScore += points;
         UpdateScoreText();
     }
-
+    public int GetScore()
+    {
+        return totalScore;
+    }
+    
     void UpdateScoreText()
     {
         if (scoreText != null)
@@ -26,4 +30,5 @@ public class ScoreManager : MonoBehaviour
             scoreText.text = "Score: " + totalScore;
         }
     }
+
 }
