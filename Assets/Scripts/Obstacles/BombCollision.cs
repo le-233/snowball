@@ -40,6 +40,7 @@ public class BombCollision : MonoBehaviour
         {
             exploded = true;
             Debug.Log("Bomb Hit!");
+            SoundManager.Instance.PlayExplosion();
             explosionParticle.Play();
             GetComponent<Collider>().enabled = false;
             GetComponent<Renderer>().enabled = false;

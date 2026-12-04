@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         isGameOver = true;
+        SoundManager.Instance.PlayWin();
         snowballController.enabled = false;
         finalScoreText.text = ScoreManager.Instance.GetScore().ToString();
         Invoke(nameof(ShowGameOverPanel), 1f);
@@ -43,6 +44,7 @@ public class GameManager : MonoBehaviour
         }
 
     isGameWin = true;
+    SoundManager.Instance.PlayWin();
     snowballController.enabled = false;
     finalScoreText.text = ScoreManager.Instance.GetScore().ToString();
     Invoke(nameof(ShowGameOverPanel), 1f);

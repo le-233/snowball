@@ -11,6 +11,7 @@ public class PresentBoost : MonoBehaviour
         {
             collected = true;
             snowball.SpeedUp();
+            SoundManager.Instance.PlayCollect();
             ScoreManager.Instance.AddScore(50);
             Destroy(gameObject);
         }

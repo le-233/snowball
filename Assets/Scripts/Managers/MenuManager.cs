@@ -9,7 +9,10 @@ public class MenuManager : MonoBehaviour
     {
         SceneManager.LoadScene(1);
     }
-    
+    public void PlayGame()
+    {
+        SceneManager.LoadScene(2);
+    }
     public void QuitGame()
     {
         #if UNITY_EDITOR

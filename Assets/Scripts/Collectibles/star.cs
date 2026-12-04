@@ -15,6 +15,7 @@ public class star : MonoBehaviour
         {
             collected = true;
             ScoreManager.Instance.AddScore(points);
+            SoundManager.Instance.PlayCollect();
             Destroy(gameObject);
         }
     }
