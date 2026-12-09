@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverPanel;
     public TMP_Text finalScoreText;
     public bool isGameWin = false;
-
+    public TMP_Text gameOverTitle;
     public void GameOver()
     {
         if (isGameOver || isGameWin)
@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void ShowGameOverPanel()
     {
+        gameOverTitle.text = isGameWin ? "YOU WIN!" : "GAME OVER";
         gameOverPanel.SetActive(true);
     }
 
