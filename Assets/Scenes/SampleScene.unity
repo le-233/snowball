@@ -21127,7 +21127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarSpawner
   starPrefab: {fileID: 2594071804284013466, guid: 8c0c3acaf5fcd455ca8334215bc15fc6, type: 3}
-  starCount: 5
+  starCount: 6
   minX: -6
   maxX: 6
   minZ: -50
