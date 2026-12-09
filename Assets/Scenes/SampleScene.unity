@@ -12396,6 +12396,8 @@ MonoBehaviour:
   horizontalSpeed: 20
   boostAmount: 6
   maxSpeed: 30
+  minX: -8
+  maxX: 8
 --- !u!54 &1050298008
 Rigidbody:
   m_ObjectHideFlags: 0

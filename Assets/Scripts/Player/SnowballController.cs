@@ -9,6 +9,8 @@ public class SnowballController : MonoBehaviour
     public float maxSpeed = 20f;
     private float originalSpeed;
     private Coroutine boostCoroutine;
+    public float minX = -3f;
+    public float maxX = 3f;
     void Start()
     {
         originalSpeed = forwardSpeed;
@@ -20,6 +22,9 @@ public class SnowballController : MonoBehaviour
         float horizontalInput = Input.GetAxis("Horizontal");
         transform.Translate(Vector3.right * horizontalInput * horizontalSpeed * Time.deltaTime, Space.World);
         transform.Rotate(Vector3.right * rotationSpeed * Time.deltaTime, Space.World);
+        Vector3 pos = transform.position;
+        pos.x = Mathf.Clamp(pos.x, minX, maxX);
+        transform.position = pos;
     }
     
     public void SpeedUp()
