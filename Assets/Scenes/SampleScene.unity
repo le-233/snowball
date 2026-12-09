@@ -551,7 +551,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombCollision
   explosionParticle: {fileID: 299085675}
-  moveSpeed: 17
+  moveSpeed: 18
   gameManager: {fileID: 1001144443}
   leftBoundary: -13
   rightBoundary: 13
